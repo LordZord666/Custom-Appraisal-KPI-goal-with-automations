@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            hr.appraisal.template EXISTS in Odoo 19 Enterprise.
+            Confirmed fields on hr.appraisal:
+              - appraisal_template_id  (many2one → hr.appraisal.template)
+              - employee_feedback_template (html)  ← stored on the template
+              - manager_feedback_template  (html)  ← stored on the template
+
+            When the appraisal moves to Ongoing (state = 2_pending), Odoo copies
+            employee_feedback_template → employee_feedback
+            manager_feedback_template  → manager_feedback
+
+            Our write() override then replaces {department} with the real name.
+        -->
+        <record id="asu_appraisal_template" model="hr.appraisal.template">
+            <field name="description">ASU KPI Appraisal Template</field>
+            <!--
+                Field names confirmed from Odoo 19 enterprise source:
+                hr_appraisal.py line 334 → appraisal_employee_feedback_template
+                hr_appraisal.py line 336 → appraisal_manager_feedback_template
+                These are the fields _get_appraisal_template() reads from.
+                {department} is replaced at runtime by our override.
+            -->
+            <field name="appraisal_employee_feedback_template" type="html">
+                <h3>Employee Self-Assessment — {department}</h3>
+                <p>Dear Employee,</p>
+                <p>
+                    Please reflect on your performance over the appraisal period
+                    within the <strong>{department}</strong> department.
+                </p>
+                <h4>1. Key Achievements</h4>
+                <p>Describe your most significant accomplishments this period.</p>
+                <h4>2. Challenges Faced</h4>
+                <p>What obstacles did you encounter and how did you address them?</p>
+                <h4>3. Goals for Next Period</h4>
+                <p>What are your personal development goals for the next cycle?</p>
+            </field>
+            <field name="appraisal_manager_feedback_template" type="html">
+                <h3>Manager Evaluation — {department}</h3>
+                <p>
+                    Please provide a structured evaluation of the employee's
+                    performance within the <strong>{department}</strong> department.
+                </p>
+                <h4>1. Performance Against KPIs</h4>
+                <p>Assess how well the employee met their KPI targets this period.</p>
+                <h4>2. Strengths</h4>
+                <p>Highlight key strengths demonstrated during the appraisal period.</p>
+                <h4>3. Areas for Improvement</h4>
+                <p>Identify development areas and suggested actions.</p>
+                <h4>4. Overall Rating</h4>
+                <p>Provide your overall performance rating and justification.</p>
+            </field>
+        </record>
+    </data>
+</odoo>

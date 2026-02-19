@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!--
+            Inherit the Goal LIST view.
+            NOTE: In Odoo 19 enterprise the base XML ID is:
+                  hr_appraisal.hr_appraisal_goal_view_list
+            If your instance still uses the old "tree" naming, change
+            "view_list" back to "view_tree" below.
+        -->
+        <record id="asu_goal_list_view" model="ir.ui.view">
+            <field name="name">asu.goal.list.view</field>
+            <field name="model">hr.appraisal.goal</field>
+            <field name="inherit_id" ref="hr_appraisal.hr_appraisal_goal_view_tree"/>
+            <field name="arch" type="xml">
+                <!--
+                    Add KPI columns after the existing progress column.
+                    Using position="after" on a known field is safer than
+                    inserting blindly inside the list root.
+                -->
+                <field name="deadline" position="after">
+                    <field name="compute_method" optional="show"/>
+                    <field name="target"         optional="show"/>
+                    <field name="achievement"    optional="show"/>
+                    <field name="score"          optional="show"/>
+                    <field name="weightage"      optional="show"/>
+                    <field name="weighted_score" optional="show"/>
+                    <field name="score_policy"   optional="hide"/>
+                    <field name="threshold"      optional="hide"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Inherit the Goal FORM view -->
+        <record id="asu_goal_form_view" model="ir.ui.view">
+            <field name="name">asu.goal.form.view</field>
+            <field name="model">hr.appraisal.goal</field>
+            <field name="inherit_id" ref="hr_appraisal.hr_appraisal_goal_view_form"/>
+            <field name="arch" type="xml">
+                <!--
+                    Append a new KPI Details group at the bottom of the sheet.
+                    Using //sheet with position="inside" appends cleanly without
+                    risking collision with the first group.
+                -->
+                <xpath expr="//sheet" position="inside">
+                    <group string="KPI Details" col="4">
+                        <field name="compute_method"/>
+                        <field name="score_policy"/>
+                        <field name="target"/>
+                        <field name="threshold"/>
+                        <field name="achievement"/>
+                        <field name="score" readonly="1"/>
+                        <field name="weightage"/>
+                        <field name="weighted_score" readonly="1"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

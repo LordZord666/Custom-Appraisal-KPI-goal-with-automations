@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="asu_appraisal_form_view" model="ir.ui.view">
+            <field name="name">asu.appraisal.form.view</field>
+            <field name="model">hr.appraisal</field>
+            <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="inside">
+                    <group string="KPI Goals">
+                        <field name="kpi_goal_ids"
+                               nolabel="1"
+                               colspan="2"
+                               widget="many2many"
+                               domain="[('employee_ids', 'in', [employee_id])]">
+                            <list>
+                                <field name="name"/>
+                                <field name="compute_method"/>
+                                <field name="target"/>
+                                <field name="achievement"/>
+                                <field name="score"/>
+                                <field name="weightage"/>
+                                <field name="weighted_score"/>
+                                <field name="score_policy" optional="hide"/>
+                                <field name="threshold" optional="hide"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group string="KPI Summary" col="4">
+                        <field name="kpi_total_weightage" readonly="1"/>
+                        <field name="overall_kpi_score"
+                               readonly="1"
+                               widget="progressbar"
+                               options="{'max_value': 100, 'editable': false}"/>
+                        <div colspan="4">
+                            <button name="action_post_kpi_summary"
+                                    type="object"
+                                    string="Post KPI Summary to Chatter"
+                                    class="btn btn-secondary"
+                                    icon="fa-table"/>
+                        </div>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>
